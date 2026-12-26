@@ -88,7 +88,7 @@ acquire_image :: proc(r: ^Renderer) -> engine.Kind {
 	case .TIMEOUT, .NOT_READY:
 		t.pending = .Skip
 		return .None
-	case .ERROR_OUT_OF_DATE_KHR:
+	case .ERROR_OUT_OF_DATE_KHR, .ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT:
 		r.dirty = true
 		t.pending = .Skip
 		return .None
@@ -145,7 +145,7 @@ frame :: proc(r: ^Renderer, size: vk.Extent2D, draws: []Draw) -> (drawn: bool, k
 			pImageIndices = &index, waitSemaphoreCount = 1, pWaitSemaphores = &a.finished}
 		result := vk.QueuePresentKHR(r.present_queue, &info)
 		if r.capture && t.can_capture do wait(r,f) or_return
-		if result == .SUBOPTIMAL_KHR || result == .ERROR_OUT_OF_DATE_KHR {
+		if result == .SUBOPTIMAL_KHR || surface_changed(result) {
 			r.dirty = true
 			return result == .SUBOPTIMAL_KHR, .None
 		}

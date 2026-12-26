@@ -90,6 +90,9 @@ surface_retry_and_restart :: proc(t: ^testing.T) {
 	r := Renderer{errors = &e.errors}
 	testing.expect(t, surface_error(&r, .ERROR_OUT_OF_DATE_KHR, "size") == .None)
 	testing.expect(t, r.dirty && !r.lost && e.errors.pending == .None)
+	r.dirty = false
+	testing.expect(t, surface_error(&r, .ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT, "present") == .None)
+	testing.expect(t, r.dirty && !r.lost && e.errors.pending == .None)
 	testing.expect(t, surface_error(&r, .ERROR_SURFACE_LOST_KHR, "modes") == .Drop)
 	testing.expect(t, r.lost && engine.finish_frame(&e, 1000) == .Drop)
 }

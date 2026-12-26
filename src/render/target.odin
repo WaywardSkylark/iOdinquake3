@@ -76,8 +76,14 @@ destroy_target :: proc(r: ^Renderer) {
 	t^ = {}
 }
 
+// Windows can end exclusive full screen at any time, when another window comes to the front. Both
+// are answered with a new swapchain.
+surface_changed :: proc(result: vk.Result) -> bool {
+	return result == .ERROR_OUT_OF_DATE_KHR || result == .ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT
+}
+
 surface_error :: proc(r: ^Renderer, result: vk.Result, operation: string) -> engine.Kind {
-	if result == .ERROR_OUT_OF_DATE_KHR || result == .INCOMPLETE {
+	if surface_changed(result) || result == .INCOMPLETE {
 		r.dirty = true
 		return .None
 	}

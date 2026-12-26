@@ -147,7 +147,7 @@ create_device :: proc(r: ^Renderer) -> engine.Kind {
 			count: u32
 			res := vk.GetPhysicalDeviceSurfaceFormatsKHR(p, r.surface, &count, nil)
 			if res == .ERROR_SURFACE_LOST_KHR { return check(r, res, "SurfaceFormats") }
-			if res != .ERROR_OUT_OF_DATE_KHR && (res != .SUCCESS || count == 0) { continue }
+			if !surface_changed(res) && (res != .SUCCESS || count == 0) { continue }
 		}
 		depth := vk.Format.UNDEFINED
 		for format in ([]vk.Format{.D32_SFLOAT_S8_UINT, .D24_UNORM_S8_UINT, .D32_SFLOAT, .D16_UNORM}) {
