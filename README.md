@@ -1,19 +1,9 @@
 # iOdinquake3
 
-**An Odin implementation of the Quake III Arena engine, following ioquake3.**
-
-Play the single-player campaign, practice against bots, join a server, watch a demo or host a dedicated game. The project focuses on compatibility with the original games and uses Vulkan for rendering.
-
-| Compatibility | Details |
-|---|---|
-| Games | Quake III Arena and Team Arena |
-| Systems | Windows and Linux on x86-64 with Vulkan 1.2 |
-| Servers and demos | Protocols 68 and 71 |
-| Mods | Some work, with support limited to the two original games |
-
-[Compatibility details](docs/scope.md) · [Verification against ioquake3](docs/verification.md)
-
-[Latest release](https://github.com/WaywardSkylark/iOdinquake3/releases/latest) · [All releases](https://github.com/WaywardSkylark/iOdinquake3/releases)
+iOdinquake3 is an engine for Quake III Arena, written in Odin with a
+Vulkan renderer. It follows ioquake3 and runs the original game files of
+Quake III Arena and Team Arena: single player, bots, network games and
+dedicated servers.
 
 **You need your own copy of Quake III Arena, updated to 1.32**
 (`pak0.pk3` to `pak8.pk3` in `baseq3`). Team Arena also needs its
@@ -55,12 +45,6 @@ The full list is in [what is supported and what is left out](docs/scope.md).
 - [Build from source](docs/building.md)
 - [How it is checked against ioquake3](docs/verification.md)
 - [How it is built and what comes next](docs/roadmap.md)
-
-## Development and attribution
-
-Project direction by [WaywardSkylark](https://github.com/WaywardSkylark). AI coding agents implemented the software under my direction, coordinated through [PingPong](https://github.com/WaywardSkylark/pingpong). Models used include Claude Opus 5.6 and GPT-6.3 Astra.
-
-## License and notices
 
 The engine is licensed under [GPL-2.0-or-later](LICENSE).
 See [source and library notices](NOTICE.md).
