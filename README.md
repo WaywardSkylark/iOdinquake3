@@ -1,9 +1,9 @@
 # iOdinquake3
 
-iOdinquake3 is an engine for Quake III Arena, written in Odin with a
-Vulkan renderer. It follows ioquake3 and runs the original game files of
-Quake III Arena and Team Arena: single player, bots, network games and
-dedicated servers.
+iOdinquake3 runs Quake III Arena and Team Arena on Windows and Linux.
+It follows ioquake3 and is written in Odin with a Vulkan renderer.
+Play the single-player campaign, practice against bots, join a server,
+watch a demo or host a dedicated game.
 
 **You need your own copy of Quake III Arena, updated to 1.32**
 (`pak0.pk3` to `pak8.pk3` in `baseq3`). Team Arena also needs its
