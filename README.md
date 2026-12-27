@@ -50,3 +50,8 @@ The engine is licensed under [GPL-2.0-or-later](LICENSE).
 See [source and library notices](NOTICE.md).
 Quake III Arena is a trademark of id Software. This project is not
 affiliated with or endorsed by id Software.
+
+## Development and attribution
+
+Development was coordinated through [pingpong](https://github.com/WaywardSkylark/pingpong).
+Coding agents contributed to the implementation using Claude Opus 5.6 and GPT-6.3 Astra.
